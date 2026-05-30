@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Force HTTPS and www
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^(.*)$ https://www.wevboot.com/$1 [R=301,L]
+
+# Redirect /wevboot.com/ to homepage
+RewriteCond %{REQUEST_URI} ^/wevboot\.com/?$ [NC]
+RewriteRule ^.*$ https://www.wevboot.com/ [R=301,L]

@@ -1,0 +1,1874 @@
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Delight - Premium Tea Experience</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #27ae60;
+      --primary-dark: #219653;
+      --secondary: #6fcf97;
+      --primary-green: #2e8b57;
+      --secondary-green: #3cb371;
+      --dark-green: #1a5c36;
+      --gold: #d4af37;
+      --light-gold: #e8c874;
+      --cream: #fffaf0;
+      --light-cream: #fffdf8;
+      --dark-text: #2a2a2a;
+      --light-text: #5a5a5a;
+      --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      --dark: #2d3436;
+      --light: #f5f6fa;
+      --success: #27ae60;
+      --danger: #d63031;
+      --warning: #fdcb6e;
+      --info: #0984e3;
+      --gray: #dfe6e9;
+      --white: #ffffff;
+      --gold: #fdcb6e;
+      --transition: all 0.3s ease;
+      --dark-green: #1a3c34;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      margin-right: 10px;
+      color: var(--gold);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background-color: var(--danger);
+      color: white;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://drive.google.com/thumbnail?id=19KmMHfGLzgsRT_YRMS3a0Wnpaxu4Gxw2&sz=w1000');
+      background-size: cover;
+      background-position: center;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+    }
+
+    .hero-content h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-content p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    nav.scrolled {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 15px 5%;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    nav.scrolled .logo, nav.scrolled .nav-links a {
+      color: var(--dark-green);
+    }
+
+    nav.scrolled .btn-nav {
+      background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+      color: white;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      width: 120px;
+      height: auto;
+      max-height: 60px;
+      margin-left: 10px;
+    }
+
+    #mainNav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 15px 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      margin-right: 30px;
+    }
+
+    .cart-icon {
+      position: relative;
+      font-size: 30px;
+      cursor: pointer;
+      color: white;
+      margin-left: auto;
+      margin-right: 20px;
+    }
+
+    nav.scrolled .cart-icon {
+      color: var(--dark-green);
+    }
+
+    .logo i {
+      color: var(--gold);
+      margin-right: 10px;
+      font-size: 1.5rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--gold);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-nav {
+      padding: 10px 25px;
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-nav:hover {
+      background: white;
+      color: var(--dark-green);
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 24px;
+      color: white;
+      cursor: pointer;
+      z-index: 1001;
+      position: relative;
+      margin-right: 30px;
+    }
+
+    nav.scrolled .hamburger {
+      color: var(--dark-green);
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+        margin-right: 2px;
+      }
+
+      .cart-icon {
+        display: block;
+        margin-right: 10px;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        background-color: var(--white);
+        padding: 80px 20px 20px;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        transition: right 0.3s ease;
+        margin-right: 0;
+      }
+
+      .nav-links.active {
+        display: flex;
+        right: 0;
+      }
+
+      .nav-links a, .nav-links .btn-nav, .nav-links .cart-icon {
+        color: var(--dark-green);
+        margin-bottom: 20px;
+        font-size: 18px;
+      }
+
+      .nav-links .btn-nav {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .nav-links .btn-nav:hover {
+        background: var(--primary);
+        color: white;
+      }
+
+      .nav-links .cart-icon {
+        margin-left: 0;
+      }
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      color: var(--dark);
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 3px;
+      background-color: var(--primary);
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .filter-buttons {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      margin: 0 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: var(--gray);
+      color: var(--dark);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn.active {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .filter-btn:hover {
+      background-color: var(--primary-dark);
+      color: white;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .product-card {
+      background-color: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-image {
+      height: 200px;
+      background-color: var(--gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.1);
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-info h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .product-price {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .product-actions button {
+      flex: 1;
+      min-width: 100px;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin-bottom: 5px;
+    }
+
+    .add-to-cart {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .add-to-cart:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .buy-now {
+      background-color: var(--gold);
+      color: var(--dark);
+    }
+
+    .buy-now:hover {
+      background-color: #e8b759;
+    }
+
+    .details-btn {
+      background-color: var(--info);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: block;
+      width: 100%;
+      border: nothing;
+      cursor: pointer;
+    }
+
+    .details-btn:hover {
+      background-color: #0a73c4;
+      text-decoration: none;
+    }
+
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 400px;
+      height: 100%;
+      background-color: var(--white);
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+      transition: right 0.3s ease;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .cart-sidebar.active {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--gray);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-header h3 {
+      font-size: 22px;
+      color: var(--dark);
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--dark);
+    }
+
+    .cart-items {
+      padding: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--gray);
+    }
+
+    .cart-item-image {
+      width: 80px;
+      height: 80px;
+      background-color: var(--gray);
+      border-radius: 5px;
+      margin-right: 15px;
+      overflow: hidden;
+    }
+
+    .cart-item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-item-details {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .cart-item-price {
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .quantity-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background-color: var(--gray);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .quantity {
+      margin: 0 10px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .remove-item {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+    }
+
+    .cart-summary {
+      padding: 20px;
+      border-top: 1px solid var(--gray);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .checkout-btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    .checkout-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 500px;
+      background-color: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+      z-index: 1001;
+      display: none;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .checkout-modal.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-body {
+      padding: 20px;
+      flex-grow: 1;
+    }
+
+    @media (min-width: 768px) {
+      .modal-body {
+        max-height: 60vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+    }
+
+    .product-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 800px;
+      background-color: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+      z-index: 1001;
+      display: none;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .product-modal.active {
+      display: block;
+    }
+
+    .modal-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--gray);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 22px;
+      color: var(--dark);
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--dark);
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .product-detail-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .product-detail-container {
+        flex-direction: row;
+      }
+    }
+
+    .product-detail-image {
+      flex: 1;
+      min-height: 300px;
+      background-color: var(--gray);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .product-detail-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-detail-info {
+      flex: 1;
+      padding: 0 10px;
+    }
+
+    .product-detail-title {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .product-detail-price {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .product-detail-description {
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .product-detail-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--gray);
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .payment-methods {
+      margin: 20px 0;
+    }
+
+    .payment-method {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .payment-method input {
+      margin-right: 10px;
+    }
+
+    .modal-footer {
+      padding: 20px;
+      border-top: 1px solid var(--gray);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .added-to-cart-notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .added-to-cart-notification.active {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .added-to-cart-notification .btn {
+      padding: 8px 15px;
+      background: white;
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    footer {
+      background-color: var(--dark-green);
+      color: white;
+      padding: 80px 10% 40px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 60px;
+      text-align: left;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-logo i {
+      color: var(--gold);
+      margin-right: 10px;
+    }
+
+    .footer-about p {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      color: white;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .footer-links h3 {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      position: relative;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .footer-links h3::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background-color: var(--gold);
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .footer-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--gold);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-links a:hover::after {
+      width: 100%;
+    }
+
+    .footer-contact p {
+      display: flex;
+      align-items: center;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 15px;
+    }
+
+    .footer-contact i {
+      color: var(--gold);
+      margin-right: 10px;
+      width: 20px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 30px;
+      text-align: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+    }
+
+    .btn-cancel {
+      background-color: var(--danger);
+    }
+
+    .btn-cancel:hover {
+      background-color: #c0392b;
+    }
+
+    .terms-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 600px;
+      max-height: 80vh;
+      background-color: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+      z-index: 1002;
+      display: none;
+      overflow-y: auto;
+    }
+
+    .terms-modal.active {
+      display: block;
+    }
+
+    .terms-content {
+      padding: 20px;
+    }
+
+    .terms-content h3 {
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .terms-content p {
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .terms-content ul {
+      margin-bottom: 15px;
+      padding-left: 20px;
+    }
+
+    .terms-content li {
+      margin-bottom: 8px;
+    }
+
+    .terms-checkbox {
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .terms-checkbox input {
+      margin-right: 10px;
+    }
+
+    .terms-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 15px 20px;
+      border-top: 1px solid var(--gray);
+    }
+
+    @media (max-width: 768px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+
+      .cart-sidebar {
+        width: 320px;
+      }
+
+      .hero-content h1 {
+        font-size: 36px;
+      }
+
+      .hero-content p {
+        font-size: 18px;
+      }
+
+      .filter-btn {
+        padding: 8px 15px;
+        margin: 5px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-actions {
+        flex-direction: column;
+      }
+
+      .cart-sidebar {
+        width: 100%;
+      }
+
+      .hero-content h1 {
+        font-size: 28px;
+      }
+
+      .hero-content p {
+        font-size: 16px;
+      }
+
+      .product-detail-actions {
+        flex-direction: column;
+      }
+
+      .product-detail-actions .btn {
+        width: 100%;
+      }
+
+      .filter-btn {
+        padding: 6px 12px;
+        margin: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="mainNav">
+    <a href="https://sites.google.com/view/golden-delight-website-renew/home" class="logo">
+      <img src="https://drive.google.com/thumbnail?id=1PPd6y-vKd9GMt55TQ6r1UJ0jO804iSYC&sz=w1000"> 
+    </a>
+    <div class="hamburger" onclick="toggleNav()">
+      <i class="fas fa-bars"></i>
+    </div>
+    <div class="nav-links">
+      <a href="https://sites.google.com/view/golden-delight-website-renew/home">Home</a>
+      <a href="https://sites.google.com/view/golden-delight-website-renew/about">About</a>
+      <a href="https://sites.google.com/view/golden-delight-website-renew/blog">Blog</a>
+      <a href="https://sites.google.com/view/golden-delight-website-renew/contact">Contact</a>
+      <a href="https://sites.google.com/view/golden-delight-website-renew/terms-conditions">Terms & Conditions</a>
+      <a href="https://golden-delight-40f7d.web.app/" class="btn-nav">Shop Now</a>
+    </div>
+    <a href="#" class="cart-icon" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>EXPERIENCE THE FINEST COLLECTIONS OF DARJEELING TEA</h1>
+      <p>Our hand-picked and assorted categories will mesmerize your taste buds.</p>
+    </div>
+  </section>
+
+  <section class="container" id="products">
+    <div class="section-title">
+      <h2>Our Tea Gallery</h2>
+    </div>
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="premium-teas" onclick="filterProducts('premium-teas')">OUR TEA LEAVES</button>
+      <button class="filter-btn" data-filter="tea-bags" onclick="filterProducts('tea-bags')">OUR TEA BAGS</button>
+    </div>
+    <div class="products-grid" id="product-list"></div>
+  </section>
+
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-cart" onclick="toggleCart()">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-summary">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="total-price">₹0</span>
+      </div>
+      <button class="checkout-btn" onclick="showTermsModal()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="terms-modal" id="terms-modal">
+    <div class="modal-header">
+      <h3>Terms and Conditions</h3>
+      <button class="close-modal" onclick="closeTermsModal()">×</button>
+    </div>
+    <div class="terms-content">
+      <h3>Payment Terms</h3>
+      <p>By proceeding with this purchase, you agree to the following terms:</p>
+      <ul>
+        <li>All payments are processed securely through Razorpay</li>
+        <li>Orders will be processed within 24-48 hours of payment confirmation</li>
+        <li>Shipping charges may apply based on your location</li>
+        <li>Returns are accepted within 7 days of delivery for damaged or incorrect items</li>
+        <li>For any issues, contact us at goldendelight.tea@gmail.com or +91 8334097718</li>
+      </ul>
+      
+      <h3>Shipping Policy</h3>
+      <p>We ship across India within 3-7 business days. International shipping available with additional charges.</p>
+      
+      <h3>Privacy Policy</h3>
+      <p>Your personal information is kept secure and will not be shared with third parties without your consent.</p>
+      
+      <div class="terms-checkbox">
+        <input type="checkbox" id="agree-terms" onchange="toggleAgreeButton()">
+        <label for="agree-terms">I have read and agree to the Terms and Conditions</label>
+      </div>
+    </div>
+    <div class="terms-buttons">
+      <button class="btn btn-cancel" onclick="closeTermsModal()">Cancel</button>
+      <button class="btn" id="agree-btn" disabled onclick="proceedToCheckout()">I Agree - Proceed</button>
+    </div>
+  </div>
+
+  <div class="added-to-cart-notification" id="added-to-cart-notification">
+    <p>Product added to cart!</p>
+    <button class="btn" onclick="toggleCart()">Open Cart</button>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-about">
+        <div class="footer-logo">
+          <a href="https://sites.google.com/view/golden-delight-website-renew/home" class="logo">
+            <img src="https://drive.google.com/thumbnail?id=1PPd6y-vKd9GMt55TQ6r1UJ0jO804iSYC&sz=w1000"> 
+          </a>
+        </div>
+        <p>Bringing the world's finest tea to your cup since 2021. Committed to quality, sustainability, and the art of tea making.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/lovegoldendelight"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/golden_delight_tea/"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/918334097718"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="https://sites.google.com/view/golden-delight-website-renew/home">Home</a></li>
+          <li><a href="https://sites.google.com/view/golden-delight-website-renew/about">About Us</a></li>
+          <li><a href="https://sites.google.com/view/golden-delight-website-renew/blog">Blog</a></li>
+          <li><a href="https://sites.google.com/view/golden-delight-website-renew/contact">Contact</a></li>
+          <li><a href="https://sites.google.com/view/golden-delight-website-renew/terms-conditions">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-links">
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="#">OUR TEA LEAVES</a></li>
+          <li><a href="#">OUR TEA BAGS</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-phone"></i> Mob: +91 8334097718</p>
+        <p><i class="fas fa-envelope"></i>goldendelight.tea@gmail.com</p>
+        <p><i class="fas fa-clock"></i> Mon-Fri: 9am-5pm IST</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2021 Golden Delight All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </div>
+  </footer>
+
+  <div class="checkout-modal" id="checkout-form">
+    <form id="order-form" action="https://formsubmit.co/goldendelight.tea@gmail.com" method="POST">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_subject" value="New Order from Golden Delight">
+      
+      <div class="modal-header">
+        <h3>Checkout</h3>
+        <button type="button" class="close-modal" onclick="closeCheckoutForm()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="number">Phone Number</label>
+          <input type="text" id="number" name="phone" class="form-control" placeholder="Enter your phone number" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email address" required>
+        </div>
+        <div class="form-group">
+          <label for="address">Shipping Address</label>
+          <input type="text" id="address" name="address" class="form-control" placeholder="Enter your complete address" required>
+        </div>
+        <div class="form-group">
+          <label for="pincode">Pincode</label>
+          <input type="text" id="pincode" name="pincode" class="form-control" placeholder="Enter your pincode" required>
+        </div>
+        <div class="form-group">
+          <label for="referral">Referral Code (Optional)</label>
+          <input type="text" id="referral" name="referral" class="form-control" placeholder="Enter your referral code">
+        </div>
+        <div class="payment-methods">
+          <h4>Payment Method</h4>
+          <div class="payment-method">
+            <input type="radio" id="online-payment" name="paymentMode" value="Online" checked>
+            <label for="online-payment">Online Payment</label>
+          </div>
+        </div>
+        <input type="hidden" id="order-details" name="orderDetails" value="">
+        <input type="hidden" id="order-total" name="orderTotal" value="">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-cancel" onclick="closeCheckoutForm()">Cancel</button>
+        <button type="button" class="btn" onclick="submitOrder()">Place Order</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="product-modal" id="product-detail-modal">
+    <div class="modal-header">
+      <h3>Product Details</h3>
+      <button class="close-modal" onclick="closeProductDetail()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="product-detail-container" id="product-detail-content">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const razorpayKey = "rzp_live_F9qhRMInsq1bM3";
+
+    const products = [
+      { 
+        id: 1, 
+        name: 'Darjeeling Organic Orthodox (First Flush), 250 g', 
+        price: 1,  // Changed from 600 to 2
+        category: 'Premium Tea',
+        image: 'https://drive.google.com/thumbnail?id=1Evp049husmLqLj3XQsCRSp6WSr7iqhSP&sz=w500',
+        description: 'The Golden Darjeeling First Flush is the most exquisite tea from the first harvest of the season. Grown in the misty hills of Darjeeling at high altitudes, these tender leaves produce a light, floral infusion with a delicate muscatel character. Each sip reveals notes of spring flowers and a refreshing astringency that is the hallmark of premium Darjeeling teas. Perfect for special occasions or as a luxurious daily indulgence.'
+      },
+      { 
+        id: 4, 
+        name: 'Darjeeling Organic Orthodox (Second Flush)', 
+        price: 400, 
+        category: 'Green Tea',
+        image: 'https://drive.google.com/thumbnail?id=1WTkfEHZEKdwf83748UkCiXRYD1E6PA7x&sz=w500',
+        description: 'The Second Flush green tea is harvested in late spring when the leaves develop more body and flavor. This tea offers a perfect balance of freshness and depth, with a smooth, rounded taste and subtle vegetal notes. The liquor is pale gold with a refreshing aroma. Rich in antioxidants, this green tea provides a gentle energy boost without the harshness of some green teas.'
+      },
+      { 
+        id: 6, 
+        name: 'Darjeeling Organic (Autumn Flush) 250 g', 
+        price: 400, 
+        category: 'Tea Collection',
+        image: 'https://drive.google.com/thumbnail?id=1WK5WKV4cpyepBdEH7nFOV495a66iJfzw&sz=w500',
+        description: 'A classic Darjeeling First Flush that captures the essence of spring in the Himalayas. The wiry leaves unfurl to produce a bright, aromatic infusion with floral notes and a hint of muscat grape. The flavor is lively and refreshing with a clean finish. This tea represents the perfect introduction to the world of premium Darjeeling teas.'
+      },
+      { 
+        id: 7, 
+        name: 'Darjeeling Organic Tulsi Green 250 g', 
+        price: 625, 
+        category: 'Spiced Tea',
+        image: 'https://drive.google.com/thumbnail?id=1dEkeieQ0Ao4_UAoPc7aY91irhtPizvP5&sz=w500',
+        description: 'Our Tulsi Tea blends premium Darjeeling leaves with sacred Tulsi (Holy Basil) for a uniquely Indian tea experience. Tulsi adds herbal complexity and is revered in Ayurveda for its adaptogenic properties. The flavor is aromatic with peppery notes from the Tulsi complementing the muscatel character of the Darjeeling base. Enjoy this soothing blend any time of day for both its flavor and wellness benefits.'
+      },
+      { 
+        id: 9, 
+        name: 'Darjeeling Organic Fannings 250 g', 
+        price: 450, 
+        category: 'Herbal Tea',
+        image: 'https://drive.google.com/thumbnail?id=1dPKoemBNx8oQYj2vZN6G3cjzHYdSa5QN&sz=w500',
+        description: 'Fannigs Tea is a special blend created by one of Darjeeling\'s oldest tea estates. This herbal infusion combines Darjeeling tea with select herbs and flowers for a fragrant, caffeine-free experience. The taste is mildly sweet with floral undertones and a smooth finish. Perfect for evening relaxation, this blend is as beautiful to look at as it is delicious to drink.'
+      },
+      { 
+        id: 14, 
+        name: 'Darjeeling Organic Green Tea 250 g', 
+        price: 700, 
+        category: 'Flowering Tea',
+        image: 'https://drive.google.com/thumbnail?id=1S78TiNZSOHt69yejL_8_Bwiqkut2LGzd&sz=w1000',
+        description: 'Our premium Second Flush Darjeeling is harvested in early summer when the leaves develop more concentrated flavors. The cup is fuller-bodied than First Flush with distinctive muscatel notes and a honey-like sweetness. The amber liquor has a complex aroma with hints of ripe fruit and nuts. This tea represents excellent value, offering classic Darjeeling character at a more accessible price point than First Flush.'
+      },
+      { 
+        id: 10, 
+        name: 'Masala Tea Leaves 250 g', 
+        price: 300, 
+        category: 'Accessories',
+        image: 'https://drive.google.com/thumbnail?id=1KKZ_6ONaMVepXC8pKqofqj6zimsfhorx&sz=w500',
+        description: 'Our authentic Masala Tea blend combines premium Assam and Darjeeling leaves with traditional Indian spices including cardamom, cinnamon, cloves, ginger, and black pepper. The result is a robust, aromatic tea that can be brewed strong with milk for a classic chai experience or enjoyed without milk to appreciate the spice nuances. The perfect balance of warmth, sweetness, and spice.'
+      },
+      { 
+        id: 11, 
+        name: 'Assam Darjeeling Blended Milk Tea 500 g', 
+        price: 500, 
+        category: 'Loose Tea',
+        image: 'https://drive.google.com/thumbnail?id=11AevFA2BRJiLDD0kIOhwIjod9atetP7I&sz=w500',
+        description: 'This unique blend combines the malty strength of Assam with the floral complexity of Darjeeling to create the perfect tea for drinking with milk. The Assam provides body and richness while the Darjeeling adds brightness and aroma. Brews to a deep amber color with a satisfying depth of flavor. Ideal for morning or afternoon, this tea stands up well to milk and sweetener if desired.'
+      },
+      { 
+        id: 12, 
+        name: 'Lemon Green Tea 250 g', 
+        price: 600, 
+        category: 'Loose Tea',
+        image: 'https://drive.google.com/thumbnail?id=1Ic5HuD5jaxVeP4W_dBEjpHm8bu91t49f&sz=w500',
+        description: 'This unique blend combines the malty strength of Assam with the floral complexity of Darjeeling to create the perfect tea for drinking with milk. The Assam provides body and richness while the Darjeeling adds brightness and aroma. Brews to a deep amber color with a satisfying depth of flavor. Ideal for morning or afternoon, this tea stands up well to milk and sweetener if desired.'
+      },
+    ];
+
+    const teaBags = [
+      { 
+        id: 100, 
+        name: 'Darjeeling Organic Orthodox (First Flush) - 30 Tea Bag Pack', 
+        price: 365, 
+        category: 'Tea Bags',
+        image: 'https://drive.google.com/thumbnail?id=1zC_hLbYIq_677-LhxW0L33Ro3K1JQcwh&sz=w500',
+        description: 'Experience the exquisite first flush Darjeeling tea in convenient tea bags. These tea bags contain the finest Orthodox tea leaves from the first harvest of the season, offering a delicate and floral flavor profile with muscatel notes. Perfect for those who want premium quality with the convenience of tea bags.'
+      },
+      { 
+        id: 101, 
+        name: 'Darjeeling Organic (Autumn Flush) - 30 Tea Bag Pack', 
+        price: 365, 
+        category: 'Tea Bags',
+        image: 'https://drive.google.com/thumbnail?id=17InBTxoTTdAunOVQQXi1ZSO6nA7dGBqQ&sz=w1000',
+        description: 'Our Autumn Flush Darjeeling tea bags offer a rich, full-bodied flavor with a smooth finish. Grown in the autumn season, these teas have a distinct character with notes of ripe fruit and a warm, amber liquor. The convenience of tea bags makes it easy to enjoy this premium Darjeeling experience anytime, anywhere.'
+      },
+      { 
+        id: 102, 
+        name: 'Darjeeling Organic Fannings - 30 Tea Bag Pack', 
+        price: 365, 
+        category: 'Tea Bags',
+        image: 'https://drive.google.com/thumbnail?id=1WkhvYjcBgfXSInlpYVFTaU4jscKEq81S&sz=w1000',
+        description: 'These tea bags contain premium Darjeeling fannings that brew quickly to produce a rich, flavorful cup. Fannings are smaller tea particles that infuse faster while still maintaining the distinctive Darjeeling character. Ideal for those who want a quick yet authentic Darjeeling tea experience.'
+      },
+      { 
+        id: 103, 
+        name: 'Darjeeling Organic Green - 30 Tea Bag Pack', 
+        price: 365, 
+        category: 'Tea Bags',
+        image: 'https://drive.google.com/thumbnail?id=15Q0cZMKZbj_TriNi9trCbge-BQrpB8jy&sz=w500',
+        description: 'Enjoy the health benefits and fresh taste of Darjeeling green tea in convenient tea bags. These green tea bags preserve the natural antioxidants and delicate flavor of Darjeeling green leaves. With a light, refreshing taste and subtle vegetal notes, this is perfect for daily consumption.'
+      },
+      { 
+        id: 104, 
+        name: 'Lemon Green Tea - 30 Tea Bag Pack', 
+        price: 365, 
+        category: 'Tea Bags',
+        image: 'https://drive.google.com/thumbnail?id=17_G0i0ensATFT2C-viuXdYWf2dXW1i7e&sz=w1000',
+        description: 'A refreshing blend of Darjeeling green tea with natural lemon flavor. These tea bags combine the health benefits of green tea with the zesty freshness of lemon. The result is a bright, invigorating cup that\'s perfect for mornings or as an afternoon pick-me-up.'
+      },
+      { 
+        id: 105, 
+        name: 'Darjeeling Organic Tulsi Green Tea - 30 Tea Bag Pack', 
+        price: 365, 
+        category: 'Tea Bags',
+        image: 'https://drive.google.com/thumbnail?id=1WWGoW7jJFqa_kJ1UV8GbrqFxaAUANyEs&sz=w1000',
+        description: 'A harmonious blend of Darjeeling green tea and sacred Tulsi (Holy Basil) in convenient tea bags. This Ayurvedic combination offers both flavor and wellness benefits. The Tulsi adds herbal complexity with peppery notes that complement the green tea base. Great for stress relief and immune support.'
+      },
+      { 
+        id: 106, 
+        name: 'Masala Tea - 30 Tea Bag Pack', 
+        price: 365, 
+        category: 'Tea Bags',
+        image: 'https://drive.google.com/thumbnail?id=1WwNJQXVVXbvlQPcKMtE5Y1yJ8MSgRBlY&sz=w500',
+        description: 'Experience authentic Indian masala chai with these convenient tea bags. Each bag contains a perfect blend of premium tea with traditional spices like cardamom, cinnamon, cloves, ginger, and black pepper. Just add hot water and milk for an instant, aromatic masala chai experience.'
+      },
+      { 
+        id: 107, 
+        name: 'Assam Darjeeling Blended Milk Tea Bags - 30 Tea Bag Pack', 
+        price: 365, 
+        category: 'Tea Bags',
+        image: 'https://drive.google.com/thumbnail?id=1cRiB4muhu9GKDhxD5fFnEXt_D6mAjHqy&sz=w500',
+        description: 'The perfect blend of robust Assam and floral Darjeeling in tea bag form. These tea bags are specially designed for making milk tea, with a strong flavor that stands up well to milk and sugar. Enjoy the convenience of tea bags with the rich taste of a traditional Indian milk tea blend.'
+      }
+    ];
+
+    function initializeCart() {
+      let cart = JSON.parse(localStorage.getItem('cartProducts')) || [];
+      filterProducts('premium-teas');
+      updateCartSummary();
+    }
+
+    function filterProducts(filter) {
+      const productContainer = document.getElementById('product-list');
+      productContainer.innerHTML = '';
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      filterButtons.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.getAttribute('data-filter') === filter) {
+          btn.classList.add('active');
+        }
+      });
+
+      let filteredProducts = [];
+      if (filter === 'premium-teas') {
+        filteredProducts = products.filter(p => 
+          ['Premium Tea', 'Green Tea', 'Tea Collection', 'Spiced Tea', 'Herbal Tea', 'Accessories', 'Loose Tea', 'Flowering Tea'].includes(p.category)
+        );
+      } else if (filter === 'tea-bags') {
+        filteredProducts = teaBags;
+      }
+
+      filteredProducts.forEach((product) => {
+        const productHTML = `
+          <div class="product-card">
+            <div class="product-image">
+              <img src="${product.image}" alt="${product.name}">
+            </div>
+            <div class="product-info">
+              <h3>${product.name}</h3>
+              <div class="product-price">₹${product.price}</div>
+              <div class="product-actions">
+                <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+                <button class="details-btn" onclick="showProductDetail(${product.id})">Details</button>
+              </div>
+            </div>
+          </div>
+        `;
+        productContainer.innerHTML += productHTML;
+      });
+    }
+
+    function showProductDetail(productId) {
+      let product = products.find((item) => item.id === productId);
+      if (!product) {
+        product = teaBags.find((item) => item.id === productId);
+        if (!product) return;
+      }
+      
+      const detailContent = `
+        <div class="product-detail-image">
+          <img src="${product.image}" alt="${product.name}">
+        </div>
+        <div class="product-detail-info">
+          <h2 class="product-detail-title">${product.name}</h2>
+          <div class="product-detail-price">₹${product.price}</div>
+          <div class="product-detail-description">
+            <p>${product.description}</p>
+          </div>
+          <div class="product-detail-actions">
+            <button class="btn add-to-cart" onclick="addToCart(${product.id}); closeProductDetail()">Add to Cart</button>
+            <button class="btn buy-now" onclick="showTermsModal(${product.id}); closeProductDetail()">Buy Now</button>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('product-detail-content').innerHTML = detailContent;
+      document.getElementById('product-detail-modal').classList.add('active');
+      document.getElementById('overlay').classList.add('active');
+    }
+
+    function closeProductDetail() {
+      document.getElementById('product-detail-modal').classList.remove('active');
+      document.getElementById('overlay').classList.remove('active');
+    }
+
+    function addToCart(productId) {
+      let cart = JSON.parse(localStorage.getItem('cartProducts')) || [];
+      let product = products.find((item) => item.id === productId);
+      if (!product) {
+        product = teaBags.find((item) => item.id === productId);
+        if (!product) return;
+      }
+      const existingProductIndex = cart.findIndex((item) => item.id === productId);
+
+      if (existingProductIndex >= 0) {
+        cart[existingProductIndex].qty++;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      localStorage.setItem('cartProducts', JSON.stringify(cart));
+      updateCartSummary();
+      updateCartCount();
+      
+      // Show the notification
+      const notification = document.getElementById('added-to-cart-notification');
+      notification.classList.add('active');
+      
+      // Hide after 5 seconds
+      setTimeout(() => {
+        notification.classList.remove('active');
+      }, 5000);
+    }
+
+    function showTermsModal(productId = null) {
+      if (productId) {
+        localStorage.setItem('buyNowProductId', productId);
+      }
+      
+      document.getElementById('terms-modal').classList.add('active');
+      document.getElementById('overlay').classList.add('active');
+      document.getElementById('cart-sidebar').classList.remove('active');
+    }
+
+    function closeTermsModal() {
+      document.getElementById('terms-modal').classList.remove('active');
+      document.getElementById('overlay').classList.remove('active');
+      localStorage.removeItem('buyNowProductId');
+    }
+
+    function toggleAgreeButton() {
+      const agreeCheckbox = document.getElementById('agree-terms');
+      const agreeButton = document.getElementById('agree-btn');
+      agreeButton.disabled = !agreeCheckbox.checked;
+    }
+
+    function proceedToCheckout() {
+      closeTermsModal();
+      
+      const buyNowProductId = localStorage.getItem('buyNowProductId');
+      if (buyNowProductId) {
+        buyNow(buyNowProductId);
+        localStorage.removeItem('buyNowProductId');
+      } else {
+        showCheckoutForm();
+      }
+    }
+
+    function buyNow(productId) {
+      let product = products.find((item) => item.id === productId);
+      if (!product) {
+        product = teaBags.find((item) => item.id === productId);
+        if (!product) return;
+      }
+      let cart = [{ ...product, qty: 1 }];
+      localStorage.setItem('cartProducts', JSON.stringify(cart));
+      updateCartSummary();
+      updateCartCount();
+      showCheckoutForm();
+    }
+
+    function updateCartSummary() {
+      const cart = JSON.parse(localStorage.getItem('cartProducts')) || [];
+      const cartContainer = document.getElementById('cart-items');
+      cartContainer.innerHTML = '';
+
+      let totalAmount = 0;
+      cart.forEach((item) => {
+        totalAmount += item.price * item.qty;
+        cartContainer.innerHTML += `
+          <div class="cart-item">
+            <div class="cart-item-image">
+              <img src="${item.image}" alt="${item.name}">
+            </div>
+            <div class="cart-item-details">
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-price">₹${item.price}</div>
+              <div class="cart-item-actions">
+                <button class="quantity-btn" onclick="decreaseQty(${item.id})">-</button>
+                <span class="quantity">${item.qty}</span>
+                <button class="quantity-btn" onclick="increaseQty(${item.id})">+</button>
+                <button class="remove-item" onclick="removeFromCart(${item.id})">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById('total-price').innerHTML = `₹${totalAmount}`;
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cartProducts')) || [];
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.querySelector('.cart-count').textContent = totalItems;
+    }
+
+    function decreaseQty(productId) {
+      let cart = JSON.parse(localStorage.getItem('cartProducts')) || [];
+      const productIndex = cart.findIndex((item) => item.id === productId);
+      if (cart[productIndex].qty > 1) {
+        cart[productIndex].qty--;
+        localStorage.setItem('cartProducts', JSON.stringify(cart));
+        updateCartSummary();
+        updateCartCount();
+      }
+    }
+
+    function increaseQty(productId) {
+      let cart = JSON.parse(localStorage.getItem('cartProducts')) || [];
+      const productIndex = cart.findIndex((item) => item.id === productId);
+      cart[productIndex].qty++;
+      localStorage.setItem('cartProducts', JSON.stringify(cart));
+      updateCartSummary();
+      updateCartCount();
+    }
+
+    function removeFromCart(productId) {
+      let cart = JSON.parse(localStorage.getItem('cartProducts')) || [];
+      cart = cart.filter((item) => item.id !== productId);
+      localStorage.setItem('cartProducts', JSON.stringify(cart));
+      updateCartSummary();
+      updateCartCount();
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-sidebar').classList.toggle('active');
+      document.getElementById('overlay').classList.toggle('active');
+    }
+
+    function toggleNav() {
+      document.querySelector('.nav-links').classList.toggle('active');
+      document.getElementById('overlay').classList.toggle('active');
+    }
+
+    async function submitOrder() {
+      const name = document.getElementById('name').value.trim();
+      const number = document.getElementById('number').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const pincode = document.getElementById('pincode').value.trim();
+      const referral = document.getElementById('referral').value.trim();
+      const paymentMode = document.querySelector('input[name="paymentMode"]:checked')?.value;
+      
+      // Basic validation
+      if (!name || !number || !email || !address || !pincode) {
+        alert('Please fill out all required fields.');
+        return;
+      }
+
+      // Get cart data
+      const cartProducts = JSON.parse(localStorage.getItem('cartProducts')) || [];
+      const total = cartProducts.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      
+      // Prepare order details
+      const orderDetails = cartProducts.map(item => 
+        `${item.name} (Qty: ${item.qty}) - ₹${item.price * item.qty}`
+      ).join('\n');
+      
+      // Update hidden form fields
+      document.getElementById('order-details').value = orderDetails;
+      document.getElementById('order-total').value = `₹${total}`;
+      
+      // Prepare order data
+      const orderData = {
+        name,
+        phone: number,
+        email,
+        address,
+        pincode,
+        referral,
+        paymentMode,
+        total: total,
+        products: orderDetails
+      };
+
+      if (paymentMode === 'Online') {
+        await processOnlinePayment(orderData);
+      } else {
+        // Submit form directly for non-online payments
+        document.getElementById('order-form').submit();
+        localStorage.removeItem('cartProducts');
+        updateCartSummary();
+        updateCartCount();
+        closeCheckoutForm();
+      }
+    }
+
+    async function processOnlinePayment(orderDetails) {
+      const amount = Math.round(orderDetails.total * 100); // Convert to paise
+      
+      try {
+        // Create Razorpay order directly (client-side only approach)
+        const options = {
+          key: razorpayKey,
+          amount: amount,
+          currency: "INR",
+          name: "Golden Delight",
+          description: "Order Payment",
+          handler: async function(response) {
+            // Add payment details to form
+            const paymentIdInput = document.createElement('input');
+            paymentIdInput.type = 'hidden';
+            paymentIdInput.name = 'razorpay_payment_id';
+            paymentIdInput.value = response.razorpay_payment_id;
+            document.getElementById('order-form').appendChild(paymentIdInput);
+            
+            const orderIdInput = document.createElement('input');
+            orderIdInput.type = 'hidden';
+            orderIdInput.name = 'razorpay_order_id';
+            orderIdInput.value = response.razorpay_order_id;
+            document.getElementById('order-form').appendChild(orderIdInput);
+            
+            const signatureInput = document.createElement('input');
+            signatureInput.type = 'hidden';
+            signatureInput.name = 'razorpay_signature';
+            signatureInput.value = response.razorpay_signature;
+            document.getElementById('order-form').appendChild(signatureInput);
+            
+            // Add payment status
+            const statusInput = document.createElement('input');
+            statusInput.type = 'hidden';
+            statusInput.name = 'payment_status';
+            statusInput.value = 'success';
+            document.getElementById('order-form').appendChild(statusInput);
+            
+            // Submit form
+            document.getElementById('order-form').submit();
+            
+            // Clear cart
+            localStorage.removeItem('cartProducts');
+            updateCartSummary();
+            updateCartCount();
+            closeCheckoutForm();
+          },
+          prefill: {
+            name: orderDetails.name,
+            email: orderDetails.email,
+            contact: orderDetails.phone
+          },
+          notes: {
+            address: orderDetails.address,
+            products: orderDetails.products
+          },
+          theme: {
+            color: "#27ae60"
+          }
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.on('payment.failed', function(response) {
+          alert('Payment Failed: ' + response.error.description);
+          // Add failed payment status to form and submit
+          const statusInput = document.createElement('input');
+          statusInput.type = 'hidden';
+          statusInput.name = 'payment_status';
+          statusInput.value = 'failed: ' + response.error.description;
+          document.getElementById('order-form').appendChild(statusInput);
+          document.getElementById('order-form').submit();
+        });
+        rzp.open();
+      } catch (error) {
+        console.error('Payment error:', error);
+        alert('Error processing payment. Please try again.');
+      }
+    }
+
+    function showCheckoutForm() {
+      document.getElementById('checkout-form').classList.add('active');
+      document.getElementById('overlay').classList.add('active');
+      document.getElementById('cart-sidebar').classList.remove('active');
+      
+      const cartProducts = JSON.parse(localStorage.getItem('cartProducts')) || [];
+      const total = cartProducts.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById('order-total').value = `₹${total}`;
+      
+      const orderDetails = cartProducts.map(item => 
+        `${item.name} (Qty: ${item.qty}) - ₹${item.price * item.qty}`
+      ).join('\n');
+      document.getElementById('order-details').value = orderDetails;
+    }
+
+    function closeCheckoutForm() {
+      document.getElementById('checkout-form').classList.remove('active');
+      document.getElementById('overlay').classList.remove('active');
+    }
+
+    document.getElementById('overlay').addEventListener('click', function() {
+      closeCheckoutForm();
+      closeProductDetail();
+      closeTermsModal();
+      document.getElementById('cart-sidebar').classList.remove('active');
+      document.querySelector('.nav-links').classList.remove('active');
+      this.classList.remove('active');
+    });
+
+    window.addEventListener('scroll', function() {
+      const nav = document.getElementById('mainNav');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    window.onload = function() {
+      initializeCart();
+      updateCartCount();
+    };
+  </script>
+</body>
+</html>    
